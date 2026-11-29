@@ -1,75 +1,79 @@
-# React + TypeScript + Vite
+# Locadora de Veículos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Aluno(a):** Júlia Barbosa de Oliveira
 
-Currently, two official plugins are available:
+Sistema web para gerenciar uma locadora de veículos: frota, clientes e todo o ciclo de uma locação, da retirada à devolução, com contrato, vistorias, pagamentos e nota fiscal. Projeto da atividade de laboratório N2.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
 
-## React Compiler
+- React 19 com TypeScript (sem `any`)
+- Vite
+- React Router
+- Bootstrap e Bootstrap Icons
+- Axios
+- JSON Server (API REST simulada a partir do `db.json`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como executar
 
-## Expanding the ESLint configuration
+Pré-requisito: Node.js 20.19 ou superior.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run server   # API em http://localhost:3001 (deixe este terminal aberto)
+npm run dev      # aplicação em http://localhost:5173 (em outro terminal)
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estrutura do projeto
 
 ```
+locadora-veiculos/
+├── db.json                # dados de exemplo (uma coleção por entidade do MER)
+└── src/
+    ├── components/        # Button, Input, Select, TextArea, Table<T>, Modal, Alert, Navbar, Card
+    ├── models/            # uma interface por entidade, valores iniciais e funções auxiliares
+    ├── pages/             # telas: Home, marcas, categorias, modelos, veiculos, manutencoes, clientes, locacoes
+    ├── service/           # comunicação com a API (api.ts, crudService.ts e um serviço por entidade)
+    ├── App.tsx            # rotas
+    └── main.tsx
+```
+
+As páginas usam apenas os componentes de `components/` (nunca `<button>`, `<input>` ou `<select>` direto) e só acessam a API por meio dos serviços de `service/`.
+
+## Funcionalidades
+
+| Código | Funcionalidade | Onde |
+|   ---  |      ---       |  --- |
+| RF01 a RF03 | Marcas, categorias (com valor da diária) e modelos (selects de marca e categoria) | `pages/marcas`, `pages/categorias`, `pages/modelos` |
+| RF04 | Veículos, com placa e chassi únicos | `pages/veiculos` |
+| RF05 | Manutenções e histórico por veículo | `pages/manutencoes` |
+| RF06 | Clientes, com CPF e CNH únicos | `pages/clientes` |
+| RF07 a RF10 | Registrar locação, calcular o valor previsto, gerar o contrato e a vistoria de retirada | `pages/locacoes/LocacaoForm.tsx` |
+| RF11 | Devolução: vistoria de devolução, valor total recalculado e km do veículo atualizado | `pages/locacoes/DevolucaoForm.tsx` |
+| RF12, RF13 | Pagamentos (mais de um por locação) e nota fiscal | `pages/locacoes/LocacaoDetalhe.tsx` |
+| RF14 | Lista de locações com filtro por status e por cliente | `pages/locacoes/LocacaoList.tsx` |
+| RF15 | Detalhes da locação: cliente, veículo, contrato, vistorias, pagamentos e nota fiscal | `pages/locacoes/LocacaoDetalhe.tsx` |
+| RF16 | Situação do veículo (disponível, locado ou em manutenção) na listagem | `pages/veiculos/VeiculoList.tsx` |
+
+### Regras de negócio
+
+- **RN01:** veículo com locação em aberto não pode ser locado de novo (aparece só na lista de disponíveis e é conferido na API ao salvar).
+- **RN02:** a devolução prevista deve ser posterior à retirada.
+- **RN03:** não é permitido registrar locação para cliente com CNH vencida.
+- **RN04:** o km de devolução não pode ser menor que o km de retirada.
+- **RN05:** a nota fiscal só é emitida para locação finalizada, e só uma por locação.
+- **RN06:** registro com dependentes não pode ser excluído; o sistema exibe uma mensagem.
+
+### Decisões do projeto
+
+- **Veículo em manutenção:** o MER não tem um campo de situação na manutenção. Por isso, um veículo é considerado "em manutenção" quando possui uma manutenção com data de hoje ou futura.
+- **Valor da locação:** número de diárias (qualquer fração de dia conta como uma diária) vezes o valor da diária da categoria do veículo. Na devolução o valor é recalculado com a data real.
+- **Contrato e nota fiscal:** os números são gerados a partir do instante da emissão (`CT-...` e `NF-...`).
+
+## Prints das telas
+
+![Home](docs/home.png)
+![Lista de veículos](docs/veiculos.png)
+![Nova locação](docs/nova-locacao.png)
+![Detalhes da locação](docs/detalhes-locacao.png)
+
+**𓆉𓆝 𓆟 𓆞 𓆝 𓆟𓇼         ☆.𓋼𓍊 𓆏 𓍊𓋼𓍊.☆        𓅰 𓅬 𓅭 𓅮 𓅯         °❀⋆.ೃ࿔:･°❀⋆.ೃ࿔:･**

@@ -172,9 +172,38 @@
       "endereco": "Rua 7, 45 - Jardim América"
     }
   ],
-  "locacoes": [],
-  "contratos": [],
-  "vistorias": [],
+  "locacoes": [
+    {
+      "id": "c52c",
+      "dataRetirada": "2026-11-29T16:37",
+      "dataDevolucaoPrevista": "2026-12-01T18:00",
+      "kmRetirada": 12000,
+      "valorTotal": 780,
+      "status": "ABERTA",
+      "clienteId": "2",
+      "veiculoId": "4"
+    }
+  ],
+  "contratos": [
+    {
+      "id": "4c55",
+      "numero": "CT-1795981129387",
+      "dataEmissao": "2026-11-29",
+      "termos": "O locatário recebe o veículo nas condições registradas na vistoria de retirada e se compromete a devolvê-lo na data prevista, com o mesmo nível de combustível. Atrasos e danos serão cobrados conforme a tabela da locadora.",
+      "locacaoId": "c52c"
+    }
+  ],
+  "vistorias": [
+    {
+      "id": "b431",
+      "tipo": "RETIRADA",
+      "data": "2026-11-29T16:37",
+      "km": 12000,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "Amassado na traseira do lado direito",
+      "locacaoId": "c52c"
+    }
+  ],
   "pagamentos": [],
   "notasFiscais": []
 }

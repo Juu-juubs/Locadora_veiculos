@@ -11,6 +11,20 @@ export const listaFormasPagamento: FormaPagamento[] = [
 
 export const listaStatusPagamento: StatusPagamento[] = ["PENDENTE", "PAGO", "CANCELADO"];
 
+export const rotuloFormaPagamento: Record<FormaPagamento, string> = {
+  DINHEIRO: "Dinheiro",
+  PIX: "Pix",
+  CARTAO_CREDITO: "Cartão de crédito",
+  CARTAO_DEBITO: "Cartão de débito",
+  BOLETO: "Boleto",
+};
+
+export const rotuloStatusPagamento: Record<StatusPagamento, string> = {
+  PENDENTE: "Pendente",
+  PAGO: "Pago",
+  CANCELADO: "Cancelado",
+};
+
 export interface Pagamento {
   id?: string;
   data: string;

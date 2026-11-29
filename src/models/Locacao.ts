@@ -2,6 +2,19 @@ export type StatusLocacao = "ABERTA" | "FINALIZADA" | "CANCELADA";
 
 export const listaStatusLocacao: StatusLocacao[] = ["ABERTA", "FINALIZADA", "CANCELADA"];
 
+export const rotuloStatusLocacao: Record<StatusLocacao, string> = {
+  ABERTA: "Aberta",
+  FINALIZADA: "Finalizada",
+  CANCELADA: "Cancelada",
+};
+
+// Cor do selo (badge) do Bootstrap para cada status
+export const corStatusLocacao: Record<StatusLocacao, string> = {
+  ABERTA: "primary",
+  FINALIZADA: "success",
+  CANCELADA: "secondary",
+};
+
 export interface Locacao {
   id?: string;
   dataRetirada: string;
@@ -37,7 +50,7 @@ export function calcularDiarias(dataRetirada: string, dataDevolucao: string): nu
   return Math.ceil((fim - inicio) / MS_POR_DIA);
 }
 
-// RF08: nº de diárias x valor da diária da categoria
+// RF08: nº de diárias x valor da diária
 export function calcularValorLocacao(diarias: number, valorDiaria: number): number {
   return diarias * valorDiaria;
 }

@@ -3,6 +3,11 @@ export type NivelCombustivel = "VAZIO" | "1/4" | "1/2" | "3/4" | "CHEIO";
 
 export const niveisCombustivel: NivelCombustivel[] = ["VAZIO", "1/4", "1/2", "3/4", "CHEIO"];
 
+export const rotuloTipoVistoria: Record<TipoVistoria, string> = {
+  RETIRADA: "Retirada",
+  DEVOLUCAO: "Devolução",
+};
+
 export interface Vistoria {
   id?: string;
   tipo: TipoVistoria;

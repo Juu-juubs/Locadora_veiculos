@@ -1,5 +1,13 @@
+export type TipoAlerta = "success" | "danger" | "warning";
+
+// Mensagem exibida ao usuário em qualquer tela
+export interface Mensagem {
+  tipo: TipoAlerta;
+  texto: string;
+}
+
 interface AlertProps {
-  type: "success" | "danger" | "warning";
+  type: TipoAlerta;
   message: string;
   onClose?: () => void;
 }

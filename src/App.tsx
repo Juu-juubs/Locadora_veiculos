@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { marcaService } from "./service/marcaService";
 import { Alert } from "./components/Alert";
 import { Button } from "./components/Button";
 import { Card } from "./components/Card";
@@ -27,6 +28,9 @@ const colunas: Column<Exemplo>[] = [
 ];
 
 export default function App() {
+  useEffect(() => {
+    marcaService.listar().then((marcas) => console.log("Marcas da API:", marcas));
+  }, []);
   const [nome, setNome] = useState("");
   const [cor, setCor] = useState("");
   const [obs, setObs] = useState("");

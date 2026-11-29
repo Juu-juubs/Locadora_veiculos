@@ -1,35 +1,164 @@
 {
   "marcas": [
-    { "id": "1", "nome": "Volkswagen" },
-    { "id": "2", "nome": "Fiat" },
-    { "id": "3", "nome": "Chevrolet" },
-    { "id": "4", "nome": "Toyota" }
+    {
+      "id": "1",
+      "nome": "Volkswagen"
+    },
+    {
+      "id": "2",
+      "nome": "Fiat"
+    },
+    {
+      "id": "3",
+      "nome": "Chevrolet"
+    },
+    {
+      "id": "4",
+      "nome": "Toyota"
+    },
+    {
+      "id": "440a",
+      "nome": "Van"
+    }
   ],
   "categorias": [
-    { "id": "1", "nome": "Econômico", "valorLocacao": 120.0 },
-    { "id": "2", "nome": "Intermediário", "valorLocacao": 180.0 },
-    { "id": "3", "nome": "SUV", "valorLocacao": 260.0 },
-    { "id": "4", "nome": "Executivo", "valorLocacao": 380.0 }
+    {
+      "id": "1",
+      "nome": "Econômico",
+      "valorLocacao": 120
+    },
+    {
+      "id": "2",
+      "nome": "Intermediário",
+      "valorLocacao": 180
+    },
+    {
+      "id": "3",
+      "nome": "SUV",
+      "valorLocacao": 260
+    },
+    {
+      "id": "4",
+      "nome": "Executivo",
+      "valorLocacao": 380
+    }
   ],
   "modelos": [
-    { "id": "1", "nome": "Gol", "ano": 2024, "marcaId": "1", "categoriaId": "1" },
-    { "id": "2", "nome": "Argo", "ano": 2024, "marcaId": "2", "categoriaId": "1" },
-    { "id": "3", "nome": "Onix", "ano": 2025, "marcaId": "3", "categoriaId": "2" },
-    { "id": "4", "nome": "T-Cross", "ano": 2024, "marcaId": "1", "categoriaId": "3" },
-    { "id": "5", "nome": "Corolla", "ano": 2025, "marcaId": "4", "categoriaId": "4" }
+    {
+      "id": "1",
+      "nome": "Gol",
+      "ano": 2024,
+      "marcaId": "1",
+      "categoriaId": "1"
+    },
+    {
+      "id": "2",
+      "nome": "Argo",
+      "ano": 2024,
+      "marcaId": "2",
+      "categoriaId": "1"
+    },
+    {
+      "id": "3",
+      "nome": "Onix",
+      "ano": 2025,
+      "marcaId": "3",
+      "categoriaId": "2"
+    },
+    {
+      "id": "4",
+      "nome": "T-Cross",
+      "ano": 2024,
+      "marcaId": "1",
+      "categoriaId": "3"
+    },
+    {
+      "id": "5",
+      "nome": "Corolla",
+      "ano": 2025,
+      "marcaId": "4",
+      "categoriaId": "4"
+    }
   ],
   "veiculos": [
-    { "id": "1", "chassi": "9BWZZZ377VT004251", "placa": "ABC1D23", "anoFabricacao": 2024, "cor": "Prata", "kmRodado": 15000, "modeloId": "1" },
-    { "id": "2", "chassi": "9BD195A12N0123456", "placa": "DEF4G56", "anoFabricacao": 2024, "cor": "Branco", "kmRodado": 8200, "modeloId": "2" },
-    { "id": "3", "chassi": "9BGKS48M0RG123789", "placa": "GHI7J89", "anoFabricacao": 2025, "cor": "Preto", "kmRodado": 22000, "modeloId": "3" },
-    { "id": "4", "chassi": "9BWAB45U8RT123456", "placa": "MNO3P45", "anoFabricacao": 2024, "cor": "Vermelho", "kmRodado": 12000, "modeloId": "4" },
-    { "id": "5", "chassi": "9BR53ZEC4P8123456", "placa": "JKL0M12", "anoFabricacao": 2025, "cor": "Cinza", "kmRodado": 5000, "modeloId": "5" }
+    {
+      "id": "1",
+      "chassi": "9BWZZZ377VT004251",
+      "placa": "ABC1D23",
+      "anoFabricacao": 2024,
+      "cor": "Prata",
+      "kmRodado": 15000,
+      "modeloId": "1"
+    },
+    {
+      "id": "2",
+      "chassi": "9BD195A12N0123456",
+      "placa": "DEF4G56",
+      "anoFabricacao": 2024,
+      "cor": "Branco",
+      "kmRodado": 8200,
+      "modeloId": "2"
+    },
+    {
+      "id": "3",
+      "chassi": "9BGKS48M0RG123789",
+      "placa": "GHI7J89",
+      "anoFabricacao": 2025,
+      "cor": "Preto",
+      "kmRodado": 22000,
+      "modeloId": "3"
+    },
+    {
+      "id": "4",
+      "chassi": "9BWAB45U8RT123456",
+      "placa": "MNO3P45",
+      "anoFabricacao": 2024,
+      "cor": "Vermelho",
+      "kmRodado": 12000,
+      "modeloId": "4"
+    },
+    {
+      "id": "5",
+      "chassi": "9BR53ZEC4P8123456",
+      "placa": "JKL0M12",
+      "anoFabricacao": 2025,
+      "cor": "Cinza",
+      "kmRodado": 5000,
+      "modeloId": "5"
+    }
   ],
   "manutencoes": [],
   "clientes": [
-    { "id": "1", "nome": "João da Silva", "cpf": "111.444.777-35", "cnh": "12345678901", "validadeCnh": "2028-05-10", "telefone": "(62) 99999-1111", "email": "joao@email.com", "endereco": "Rua das Flores, 100 - Centro" },
-    { "id": "2", "nome": "Maria Souza", "cpf": "529.982.247-25", "cnh": "23456789012", "validadeCnh": "2027-09-20", "telefone": "(62) 99999-2222", "email": "maria@email.com", "endereco": "Av. Brasil, 250 - Setor Sul" },
-    { "id": "3", "nome": "Carlos Pereira", "cpf": "168.995.350-09", "cnh": "34567890123", "validadeCnh": "2025-03-15", "telefone": "(62) 99999-3333", "email": "carlos@email.com", "endereco": "Rua 7, 45 - Jardim América" }
+    {
+      "id": "1",
+      "nome": "João da Silva",
+      "cpf": "111.444.777-35",
+      "cnh": "12345678901",
+      "validadeCnh": "2028-05-10",
+      "telefone": "(62) 99999-1111",
+      "email": "joao@email.com",
+      "endereco": "Rua das Flores, 100 - Centro"
+    },
+    {
+      "id": "2",
+      "nome": "Maria Souza",
+      "cpf": "529.982.247-25",
+      "cnh": "23456789012",
+      "validadeCnh": "2027-09-20",
+      "telefone": "(62) 99999-2222",
+      "email": "maria@email.com",
+      "endereco": "Av. Brasil, 250 - Setor Sul"
+    },
+    {
+      "id": "3",
+      "nome": "Carlos Pereira",
+      "cpf": "168.995.350-09",
+      "cnh": "34567890123",
+      "validadeCnh": "2025-03-15",
+      "telefone": "(62) 99999-3333",
+      "email": "carlos@email.com",
+      "endereco": "Rua 7, 45 - Jardim América"
+    }
   ],
   "locacoes": [],
   "contratos": [],

@@ -8,6 +8,7 @@ interface ModalProps {
   onConfirm: () => void;
   children?: ReactNode;
   confirmLabel?: string;
+  cancelLabel?: string;
 }
 
 export function Modal({
@@ -17,6 +18,7 @@ export function Modal({
   onConfirm,
   children,
   confirmLabel = "Confirmar",
+  cancelLabel = "Cancelar",
 }: ModalProps) {
   if (!show) {
     return null;
@@ -34,7 +36,7 @@ export function Modal({
             </div>
             <div className="modal-body">{children}</div>
             <div className="modal-footer">
-              <Button label="Cancelar" variant="secondary" onClick={onClose} />
+              <Button label={cancelLabel} variant="secondary" onClick={onClose} />
               <Button label={confirmLabel} variant="danger" onClick={onConfirm} />
             </div>
           </div>

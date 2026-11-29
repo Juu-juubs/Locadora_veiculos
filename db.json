@@ -131,7 +131,15 @@
       "modeloId": "5"
     }
   ],
-  "manutencoes": [],
+  "manutencoes": [
+    {
+      "id": "6ec2",
+      "data": "2025-11-29",
+      "descricao": "troca de filtro do ar",
+      "valor": 200,
+      "veiculoId": "5"
+    }
+  ],
   "clientes": [
     {
       "id": "1",
